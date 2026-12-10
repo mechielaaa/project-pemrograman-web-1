@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dunia Kucing: katalog ras, kuis, panduan perawatan, alat bantu, dan formulir adopsi kucing.">
+<meta name="author" content="Dunia Kucing">
+<title>Dunia Kucing | Katalog, Perawatan, dan Adopsi Kucing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ============ HEADER & NAVIGASI (tag semantik: header, nav, ul, li, a) ============ -->
+<div id="scrollBar" aria-hidden="true"></div>
+<header class="topbar" id="atas">
+  <nav aria-label="Navigasi utama">
+    <a class="logo" href="#atas" aria-label="Dunia Kucing, kembali ke atas">
+      <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="8" fill="#fef9ed" stroke="#1f2a5c" stroke-width="3"/><g fill="#1f2a5c"><ellipse cx="32" cy="42" rx="12" ry="9"/><ellipse cx="17" cy="30" rx="5" ry="7" transform="rotate(-18 17 30)"/><ellipse cx="27" cy="20" rx="5" ry="7"/><ellipse cx="38" cy="20" rx="5" ry="7"/><ellipse cx="48" cy="30" rx="5" ry="7" transform="rotate(18 48 30)"/></g></svg>
+      <span>Dunia <em>Kucing</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#ras">Ras</a></li>
+      <li><a href="#kuis">Kuis</a></li>
+      <li><a href="#rawat">Perawatan</a></li>
+      <li><a href="#alat">Alat</a></li>
+      <li><a href="#tabel">Jadwal</a></li>
+      <li><a href="#formulir">Adopsi</a></li>
+      <li><a href="#media">Galeri</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Putar atau jeda musik latar" title="Musik latar">&#9835;</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap atau terang" title="Ganti tema">&#9728;</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="judul">
+    <div>
+      <p class="eyebrow">Panduan pemilik kucing</p>
+      <h1 id="judul">Kenali, rawat, dan <em>sayangi</em> kucingmu</h1>
+      <svg class="squiggle" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 30 0, 50 14, 80 7 S 130 0, 160 8 S 220 14, 298 5" fill="none" stroke="#e8573f" stroke-width="3" stroke-linecap="round"/></svg>
+      <p class="lead">Cari ras yang cocok, pelajari cara merawatnya, cek makanan yang aman, lalu ajukan adopsi kalau kamu sudah siap menyambut anggota keluarga baru.</p>
+      <div class="cta"><a class="btn" href="#ras">Cari ras kucing</a><a class="btn alt" href="#formulir">Ajukan adopsi</a></div>
+      <svg class="sitcat" viewBox="0 0 90 110" width="74" height="90" aria-hidden="true"><path d="M70 100c14-4 18-22 6-30" fill="none" stroke="#2b3f9c" stroke-width="7" stroke-linecap="round"/><path d="M18 104c-8-30 2-50 26-50s32 20 24 50z" fill="#2b3f9c"/><ellipse cx="42" cy="40" rx="22" ry="19" fill="#2b3f9c"/><path d="M22 28l-3-20 18 12zM62 28l3-20-18 12z" fill="#2b3f9c"/><circle cx="34" cy="40" r="3" fill="#fef9ed"/><circle cx="50" cy="40" r="3" fill="#fef9ed"/><path d="M38 52l4 4 4-4" stroke="#fef9ed" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M30 58l12 6 12-6-4 10h-16z" fill="#e8573f"/></svg>
+    </div>
+    <aside class="fact-card" aria-label="Fakta kucing">
+      <p class="eyebrow">Tahukah kamu?</p>
+      <div id="factImg"></div>
+      <p class="t" id="factText"></p>
+      <div class="f-ctrl"><button type="button" id="fPrev" aria-label="Fakta sebelumnya">&lsaquo;</button><span id="fCount" aria-live="polite"></span><button type="button" id="fNext" aria-label="Fakta berikutnya">&rsaquo;</button></div>
+    </aside>
+  </section>
+
+  <!-- ============ KATALOG ============ -->
+  <section id="ras">
+    <div class="sec-head"><p class="eyebrow">Katalog</p><h2>Ras <em>kucing</em></h2><p>Cari berdasarkan nama atau saring sesuai kebutuhanmu. Tekan hati untuk menyimpan favorit.</p></div>
+    <div class="tools">
+      <input class="field search" id="q" type="search" placeholder="Cari nama atau asal ras" aria-label="Cari ras">
+      <select class="field" id="fSize" aria-label="Ukuran"><option value="">Semua ukuran</option><option>Kecil</option><option>Sedang</option><option>Besar</option></select>
+      <select class="field" id="fFur" aria-label="Bulu"><option value="">Semua bulu</option><option>Pendek</option><option>Panjang</option></select>
+      <select class="field" id="fTemp" aria-label="Sifat"><option value="">Semua sifat</option><option>Manja</option><option>Aktif</option><option>Tenang</option></select>
+      <label class="chk"><input type="checkbox" id="fBeg"> Pemula</label>
+      <label class="chk"><input type="checkbox" id="fFav"> Favorit saja</label>
+    </div>
+    <div class="recent" id="recent" hidden></div>
+    <div class="grid" id="breedGrid"></div>
+  </section>
+
+  <!-- ============ KUIS ============ -->
+  <section id="kuis">
+    <div class="sec-head"><p class="eyebrow">Kuis</p><h2>Ras apa yang <em>cocok</em> buatmu?</h2><p>Jawab 4 pertanyaan singkat, lalu lihat rekomendasinya.</p></div>
+    <div class="panel" id="quiz"></div>
+  </section>
+
+  <!-- ============ PERAWATAN ============ -->
+  <section id="rawat">
+    <div class="sec-head"><p class="eyebrow">Panduan</p><h2>Perawatan <em>dasar</em></h2><p>Pegangan untuk pemilik baru. Untuk kondisi tertentu, tetap tanyakan ke dokter hewan.</p></div>
+    <div class="panel">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="tabpanel" id="tabpanel" role="tabpanel"></div>
+    </div>
+    <div class="duo">
+      <article class="block" aria-labelledby="hCheck">
+        <header class="block-head">
+          <h3 id="hCheck">Checklist kucing baru</h3>
+          <span class="progress-pill" id="clCount" aria-live="polite">0 dari 8 selesai</span>
+        </header>
+        <div class="cl-bar" aria-hidden="true"><i id="clBar"></i></div>
+        <ol class="steps">
+          <li>
+            <span class="step-n" aria-hidden="true">1</span>
+            <div class="step-body">
+              <h4>Persiapan sebelum kucing datang</h4>
+              <ul class="cl">
+                <li><label><input type="checkbox"><span>Beli litter box dan pasir</span></label></li>
+                <li><label><input type="checkbox"><span>Siapkan tempat tidur yang hangat</span></label></li>
+                <li><label><input type="checkbox"><span>Siapkan wadah makan dan minum</span></label></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="step-n" aria-hidden="true">2</span>
+            <div class="step-body">
+              <h4>Hari pertama di rumah</h4>
+              <ul class="cl">
+                <li><label><input type="checkbox"><span>Biarkan kucing menjelajah sendiri</span></label></li>
+                <li><label><input type="checkbox"><span>Beri air dan makanan secukupnya</span></label></li>
+                <li><label><input type="checkbox"><span>Pantau kapan ia buang air</span></label></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="step-n" aria-hidden="true">3</span>
+            <div class="step-body">
+              <h4>Minggu pertama</h4>
+              <ul class="cl">
+                <li><label><input type="checkbox"><span>Jadwalkan kunjungan ke dokter hewan</span></label></li>
+                <li><label><input type="checkbox"><span>Mulai jadwal vaksin dan obat cacing</span></label></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </article>
+
+      <article class="block" aria-labelledby="hKamus">
+        <header class="block-head">
+          <h3 id="hKamus">Kamus istilah kucing</h3>
+          <span class="progress-pill">5 istilah</span>
+        </header>
+        <dl class="gloss">
+          <div><dt>Kitten</dt><dd>Anak kucing berusia di bawah 1 tahun.</dd></div>
+          <div><dt>Steril</dt><dd>Prosedur agar kucing tidak bisa berkembang biak.</dd></div>
+          <div><dt>Grooming</dt><dd>Perawatan bulu, kuku, dan kebersihan tubuh.</dd></div>
+          <div><dt>Litter</dt><dd>Pasir tempat kucing buang air.</dd></div>
+          <div><dt>Slow blink</dt><dd>Kedipan lambat yang biasanya tanda kucing nyaman dan percaya padamu.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ ALAT BANTU ============ -->
+  <section id="alat">
+    <div class="sec-head"><p class="eyebrow">Alat bantu</p><h2>Hitung, cek, dan <em>cari nama</em></h2><p>Beberapa alat kecil untuk membantu keseharian bersama kucingmu.</p></div>
+
+    <div class="toolkit">
+      <!-- Hitung -->
+      <div class="tg">
+        <div class="tg-head"><span class="tg-n">01</span><h3>Hitung</h3><p>Perkiraan umur dan kebutuhan makan harian.</p></div>
+        <div class="tg-body">
+          <div class="tool">
+            <h4>Kalkulator umur kucing</h4>
+            <div class="row"><div><label class="lb" for="ageY">Tahun</label><input class="field" id="ageY" type="number" min="0" max="30" value="3"></div>
+            <div><label class="lb" for="ageM">Bulan</label><input class="field" id="ageM" type="number" min="0" max="11" value="0"></div></div>
+            <div class="out" id="ageOut"></div>
+          </div>
+          <div class="tool">
+            <h4>Kalkulator porsi makan</h4>
+            <div class="row"><div><label class="lb" for="wt">Berat (kg)</label><input class="field" id="wt" type="number" min="0.5" max="12" step="0.1" value="4"></div>
+            <div><label class="lb" for="stage">Kondisi</label><select class="field" id="stage"><option value="1.2">Dewasa, steril</option><option value="1.4">Dewasa, tidak steril</option><option value="2.5">Anak kucing</option><option value="1.0">Kelebihan berat</option></select></div></div>
+            <div class="out" id="foodOut"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cek -->
+      <div class="tg">
+        <div class="tg-head"><span class="tg-n">02</span><h3>Cek</h3><p>Pastikan makanan aman sebelum diberikan.</p></div>
+        <div class="tg-body one">
+          <div class="tool">
+            <h4>Cek makanan aman atau bahaya</h4>
+            <input class="field" id="foodQ" type="search" placeholder="Ketik nama makanan, mis. cokelat" aria-label="Cari makanan">
+            <div class="food-list" id="foodList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cari nama -->
+      <div class="tg">
+        <div class="tg-head"><span class="tg-n">03</span><h3>Cari nama</h3><p>Ide nama untuk anggota keluarga baru.</p></div>
+        <div class="tg-body one">
+          <div class="tool">
+            <h4>Generator nama kucing</h4>
+            <div class="row">
+              <div><label class="lb" for="nameCat">Kategori</label><select class="field" id="nameCat"><option value="lucu">Lucu</option><option value="makanan">Nama makanan</option><option value="keren">Keren</option><option value="jawa">Nama Indonesia</option></select></div>
+              <div class="grow-0"><button class="btn" id="nameBtn" type="button">Acak nama</button></div>
+            </div>
+            <div class="names" id="nameOut" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catat -->
+      <div class="tg">
+        <div class="tg-head"><span class="tg-n">04</span><h3>Catat</h3><p>Daftar belanja dan kartu peliharaan.</p></div>
+        <div class="tg-body">
+          <div class="tool">
+            <h4>Daftar belanja kucing</h4>
+            <form id="todoForm" class="row" autocomplete="off"><input class="field" id="todoIn" type="text" placeholder="Tambah item, tekan Enter" maxlength="40" aria-label="Item baru"><button class="btn sm" type="submit">Tambah</button></form>
+            <ul class="todo" id="todoList"></ul>
+            <p class="note" id="todoCount"></p>
+          </div>
+          <div class="tool">
+            <h4>Kartu kucing peliharaanmu</h4>
+            <div class="row">
+              <div><label class="lb" for="petNama">Nama</label><input class="field" id="petNama" type="text" value="Mochi" maxlength="16"></div>
+              <div><label class="lb" for="petUmur">Umur (tahun)</label><input class="field" id="petUmur" type="number" min="0" max="30" step="0.5" value="2"></div>
+            </div>
+            <div><label class="lb" for="petRas">Ras</label><select class="field" id="petRas"></select></div>
+            <button class="btn sm" id="petBtn" type="button">Buat kartu</button>
+            <div class="pet" id="petOut" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head cues-head"><p class="eyebrow">Memahami kucing</p><h2>Arti suara dan <em>bahasa tubuh</em></h2><p>Kenali apa yang sebenarnya ingin disampaikan kucingmu.</p></div>
+    <div class="cues" id="cues"></div>
+  </section>
+
+  <!-- ============ JADWAL & PERBANDINGAN ============ -->
+  <section id="tabel">
+    <div class="sec-head"><p class="eyebrow">Jadwal dan perbandingan</p><h2>Vaksin, perawatan, dan <em>perbandingan ras</em></h2><p>Pegangan jadwal untuk kucing barumu dan ringkasan tiap ras. Klik judul kolom untuk mengurutkan.</p></div>
+    <div class="scroll-x">
+      <table class="tbl">
+        <caption>Jadwal vaksin dan perawatan kucing</caption>
+        <colgroup><col><col><col span="2"></colgroup>
+        <thead>
+          <tr><th rowspan="2" scope="col">Usia</th><th rowspan="2" scope="col">Tindakan</th><th colspan="2" scope="colgroup">Keterangan</th></tr>
+          <tr><th scope="col">Wajib</th><th scope="col">Catatan</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">8 sampai 9 minggu</th><td>Vaksin dasar (F3/F4)</td><td>Ya</td><td>Dosis pertama</td></tr>
+          <tr><th scope="row">12 minggu</th><td>Booster dan vaksin rabies</td><td>Ya</td><td>Rabies mulai usia ini</td></tr>
+          <tr><th scope="row" rowspan="2">Tiap tahun</th><td>Booster vaksin</td><td>Ya</td><td>Jaga kekebalan</td></tr>
+          <tr><td>Obat cacing dan kutu</td><td>Sebaiknya</td><td>Ikuti saran dokter hewan</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">Jadwal bersifat umum. Konfirmasikan ke <abbr title="Dokter Hewan">drh.</abbr> langgananmu.</td></tr></tfoot>
+      </table>
+    </div>
+    <h3 class="sub">Perbandingan ras</h3>
+    <div class="scroll-x">
+      <table class="tbl sortable" id="tblBreeds">
+        <caption>Ukuran, bulu, sifat, dan kebutuhan perawatan tiap ras</caption>
+        <thead><tr>
+          <th scope="col"><button type="button" data-key="n">Ras</button></th>
+          <th scope="col"><button type="button" data-key="o">Asal</button></th>
+          <th scope="col"><button type="button" data-key="s">Ukuran</button></th>
+          <th scope="col"><button type="button" data-key="f">Bulu</button></th>
+          <th scope="col"><button type="button" data-key="t">Sifat</button></th>
+          <th scope="col"><button type="button" data-key="g">Perawatan bulu</button></th>
+        </tr></thead>
+        <tbody id="breedRows"></tbody>
+        <tfoot><tr><td colspan="6" id="tblNote"></td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ FORMULIR ADOPSI ============ -->
+  <section id="formulir">
+    <div class="sec-head"><p class="eyebrow">Adopsi</p><h2>Formulir <em>adopsi</em></h2><p>Isi data diri dan kucing impianmu. Pengajuan yang sudah dikirim tersimpan di perangkat ini.</p></div>
+    <form id="adoptForm" class="panel form" novalidate autocomplete="off">
+      <input type="hidden" name="sumber" value="web-dunia-kucing">
+      <progress id="formProg" max="100" value="0" aria-label="Kelengkapan formulir"></progress>
+      <fieldset>
+        <legend>Data diri</legend>
+        <div class="fgrid">
+          <div class="fld"><label for="f_nama">Nama lengkap</label><input id="f_nama" name="nama" type="text" placeholder="Nama kamu" required minlength="3" maxlength="40"><small class="err" data-for="f_nama"></small></div>
+          <div class="fld"><label for="f_email">Email</label><input id="f_email" name="email" type="email" placeholder="nama@email.com" required><small class="err" data-for="f_email"></small></div>
+          <div class="fld"><label for="f_telp">Telepon</label><input id="f_telp" name="telp" type="tel" placeholder="08123456789" pattern="08[0-9]{8,11}" required><small class="err" data-for="f_telp"></small></div>
+          <div class="fld"><label for="f_lahir">Tanggal lahir</label><input id="f_lahir" name="lahir" type="date" required><small class="err" data-for="f_lahir"></small></div>
+          <div class="fld"><label for="f_pass">Kata sandi pelacakan</label><input id="f_pass" name="pass" type="password" minlength="6" placeholder="minimal 6 karakter" required><small class="err" data-for="f_pass"></small></div>
+          <div class="fld"><label for="f_foto">Foto rumah (opsional)</label><input id="f_foto" name="foto" type="file" accept="image/*"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Preferensi kucing</legend>
+        <div class="fgrid">
+          <div class="fld"><label for="f_ras">Ras favorit</label><input id="f_ras" name="ras" type="text" list="daftarRas" placeholder="Ketik atau pilih" required><datalist id="daftarRas"></datalist><small class="err" data-for="f_ras"></small></div>
+          <div class="fld"><label for="f_ukuran">Ukuran</label>
+            <select id="f_ukuran" name="ukuran" required><option value="">Pilih ukuran</option>
+              <optgroup label="Ringkas"><option>Kecil</option><option>Sedang</option></optgroup>
+              <optgroup label="Besar"><option>Besar</option></optgroup></select><small class="err" data-for="f_ukuran"></small></div>
+          <div class="fld"><label for="f_jumlah">Jumlah kucing (1 sampai 5)</label><input id="f_jumlah" name="jumlah" type="number" min="1" max="5" value="1" required><small class="err" data-for="f_jumlah"></small></div>
+          <div class="fld"><label for="f_usia">Usia maksimal (bulan): <output id="usiaOut" for="f_usia">12</output></label><input id="f_usia" name="usia" type="range" min="1" max="60" value="12"></div>
+          <div class="fld"><label for="f_warna">Warna bulu favorit</label><input id="f_warna" name="warna" type="color" value="#e8573f"></div>
+          <div class="fld"><label for="f_kunjung">Rencana kunjungan</label><input id="f_kunjung" name="kunjung" type="datetime-local"></div>
+        </div>
+        <div class="fgrid">
+          <fieldset class="inner"><legend>Jenis kelamin</legend>
+            <label class="opt-row"><input type="radio" name="kelamin" value="Jantan" checked> Jantan</label>
+            <label class="opt-row"><input type="radio" name="kelamin" value="Betina"> Betina</label>
+            <label class="opt-row"><input type="radio" name="kelamin" value="Bebas"> Bebas</label></fieldset>
+          <fieldset class="inner"><legend>Sudah siap</legend>
+            <label class="opt-row"><input type="checkbox" name="siap" value="litter"> Litter box</label>
+            <label class="opt-row"><input type="checkbox" name="siap" value="makan"> Makanan</label>
+            <label class="opt-row"><input type="checkbox" name="siap" value="vet"> Dokter hewan</label></fieldset>
+        </div>
+        <div class="fld"><label for="f_catatan">Catatan (maks. 120 karakter) <span id="catCount">0/120</span></label>
+          <textarea id="f_catatan" name="catatan" rows="3" maxlength="120" placeholder="Ceritakan rumah dan kebiasaanmu"></textarea>
+          <meter id="catMeter" min="0" max="120" low="60" high="100" optimum="30" value="0">0</meter></div>
+        <label class="opt-row agree"><input type="checkbox" id="f_setuju" name="setuju" required> Saya berjanji merawat kucing dengan penuh tanggung jawab</label>
+        <small class="err" data-for="f_setuju"></small>
+      </fieldset>
+      <div class="btnrow"><button class="btn" type="submit">Kirim pengajuan</button><button class="btn alt" type="reset" id="formReset">Reset</button><button class="btn alt" type="button" id="fillDemo">Isi contoh</button></div>
+      <p class="out" id="formMsg" role="status"></p>
+    </form>
+    <h3 class="sub">Pengajuan tersimpan</h3>
+    <div class="scroll-x">
+      <table class="tbl"><caption>Daftar pengajuan di perangkat ini</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Nama</th><th scope="col">Email</th><th scope="col">Ras</th><th scope="col">Jumlah</th><th scope="col">Aksi</th></tr></thead>
+        <tbody id="adoptRows"></tbody></table>
+    </div>
+    <dialog id="confirmDlg"><form method="dialog"><p id="dlgText">Hapus data ini?</p><div class="btnrow"><button class="btn sm" value="yes" id="dlgYes">Hapus</button><button class="btn sm alt" value="no">Batal</button></div></form></dialog>
+  </section>
+
+  <!-- ============ GALERI & MEDIA ============ -->
+  <section id="media">
+    <div class="sec-head"><p class="eyebrow">Galeri</p><h2>Foto, video, dan <em>musik</em></h2><p>Tur video, musik pengantar tidur, dan foto semua ras kucing.</p></div>
+    <div class="two">
+      <figure class="panel media-card">
+        <video id="vid" controls preload="metadata" playsinline width="640" height="360">
+          <source src="video/tur-kucing.mp4" type="video/mp4">
+          Browser kamu belum mendukung tag video.
+        </video>
+        <figcaption>Video tur kucing
+          <label class="inline">Kecepatan <select id="vidSpeed" class="field sm"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label></figcaption>
+      </figure>
+      <div class="panel">
+        <h3>Musik pengantar tidur</h3>
+        <audio id="aud" src="audio/lagu-kucing.mp3" preload="metadata" loop></audio>
+        <div class="player">
+          <button class="btn sm" id="audPlay" type="button">Putar</button>
+          <input type="range" id="audSeek" min="0" max="100" value="0" aria-label="Posisi lagu">
+          <span id="audTime">0:00 / 0:00</span>
+        </div>
+        <label class="inline">Volume <input type="range" id="audVol" min="0" max="1" step="0.05" value="0.6"></label>
+        <p class="note">Musik kotak lullaby ini dibuat sendiri, bebas hak cipta.</p>
+        <div class="btnrow"><a class="btn sm alt" href="audio/lagu-kucing.mp3" download>Unduh lagu</a></div>
+      </div>
+    </div>
+
+    <div class="two">
+      <figure class="panel gallery">
+        <picture>
+          <source media="(min-width: 700px)" srcset="img/maine-coon.jpg">
+          <img id="galImg" src="img/maine-coon.jpg" alt="Foto kucing galeri" width="640" height="420">
+        </picture>
+        <figcaption id="galCap">Galeri foto ras kucing</figcaption>
+        <div class="btnrow"><button class="btn sm alt" id="galPrev" type="button">&larr; Sebelumnya</button><button class="btn sm" id="galAuto" type="button">Putar otomatis</button><button class="btn sm alt" id="galNext" type="button">Berikutnya &rarr;</button></div>
+        <ul class="thumbs" id="galThumbs"></ul>
+      </figure>
+      <div class="panel stack">
+        <h3>Tanya jawab singkat</h3>
+        <details><summary>Berapa lama kucing tidur per hari?</summary><p>Rata-rata 12 sampai 16 jam. Anak kucing dan kucing senior bisa lebih lama.</p></details>
+        <details><summary>Apakah kucing harus dimandikan?</summary><p>Tidak sering. Sebulan sekali atau saat perlu sudah cukup, memakai sampo khusus kucing.</p></details>
+        <details><summary>Kapan kucing mulai divaksin?</summary><p>Vaksin dasar mulai usia 8 sampai 9 minggu, lalu booster dan vaksin rabies sekitar 12 minggu.</p></details>
+        <h3 class="sub" style="margin:10px 0 0">Papan jejak kaki</h3>
+        <canvas id="pawCanvas" width="400" height="140" aria-label="Papan jejak kaki: klik untuk menaruh jejak">Canvas tidak didukung.</canvas>
+        <div class="btnrow"><button class="btn sm alt" id="pawClear" type="button">Bersihkan papan</button><span class="note">Klik atau geser di kotak untuk menaruh jejak kaki.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><b>Dunia Kucing</b> &copy; 2026. Informasi bersifat umum dan bukan pengganti pemeriksaan dokter hewan.</p>
+  <p>Kalau kucingmu tidak mau makan lebih dari 24 jam, lemas, atau sulit buang air, segera bawa ke dokter hewan.</p>
+  <address>Ada pertanyaan? <a href="mailto:halo@duniakucing.test?subject=Tanya%20Kucing">halo@duniakucing.test</a></address>
+</footer>
+
+<button id="toTop" type="button" aria-label="Kembali ke atas" hidden>&uarr;</button>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
